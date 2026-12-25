@@ -18,16 +18,17 @@ function Get-FriendlyTypeName
 
         [switch]$Nested,
 
-        [Parameter(Mandatory, ParameterSetName = 'Custom')]
+        [Parameter( ParameterSetName = 'Custom')]
         [ValidateNotNullOrEmpty()]
+        [string]$Format,
+
+        [Parameter(Mandatory, ParameterSetName = 'Custom')]
         [string]$NullableFormat,
 
         [Parameter(Mandatory, ParameterSetName = 'Custom')]
-        [ValidateNotNullOrEmpty()]
         [string]$GenericFormat,
 
         [Parameter(Mandatory, ParameterSetName = 'Custom')]
-        [ValidateNotNullOrEmpty()]
         [string]$ArrayFormat
     )
 
@@ -103,7 +104,7 @@ function Get-FriendlyTypeName
                 }
             }
 
-            $Format = ($PowerShellFormat -and -not $Nested) ? '[{0}]' : '{0}'
+            $EffectiveFormat = ($PowerShellFormat -and -not $Nested) ? '[{0}]' : '{0}'
             $Format -f $Result
         }
     }
