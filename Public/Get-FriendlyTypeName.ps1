@@ -16,6 +16,8 @@ function Get-FriendlyTypeName
         [Parameter(ParameterSetName = 'Custom')]
         [switch]$CustomFormat,
 
+        [string]$Format,
+
         [Parameter(Mandatory, ParameterSetName = 'Custom')]
         [ValidateNotNullOrEmpty()]
         [string]$NullableFormat,
@@ -38,12 +40,14 @@ function Get-FriendlyTypeName
                 $NullableFormat = 'Nullable<{0}>'
                 $GenericFormat = '{0}<{1}>'
                 $ArrayFormat = '{0}[]'
+                $Format = '{0}'
             }
             'PowerShell'
             {
                 $NullableFormat = 'Nullable{0}'
                 $GenericFormat = '{0}{1}'
                 $ArrayFormat = '{0}[]'
+                $Format = '[{0}]'
             }
         }
 
@@ -77,7 +81,7 @@ function Get-FriendlyTypeName
 
                 ($CurrentType.IsArray)
                 {
-                    $ArrayFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetElementType())
+                    $ArrayFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetElementType() -Format '')
                     break
                 }
 
@@ -101,7 +105,7 @@ function Get-FriendlyTypeName
                 }
             }
 
-            ($PSCmdlet.ParameterSetName -eq 'PowerShell') ? "[$($Result)]" : $Result
+            $Format -f $Result
         }
     }
 }
