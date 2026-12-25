@@ -68,7 +68,6 @@ function Get-FriendlyTypeName
     {
         $Type.ForEach{
             $CurrentType = $_
-            $Format = $PowerShellFormat -and $Nested ? '[{0}]' : '{0}'
 
             $Result = switch ($true)
             {
@@ -86,14 +85,14 @@ function Get-FriendlyTypeName
 
                 (Test-NullableType -Type $CurrentType)
                 {
-                    $NullableFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments() -Nested)
+                    $NullableFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments())
                     break
                 }
 
                 ($CurrentType.IsGenericType)
                 {
                     $BaseName = $CurrentType.Name -replace '`.*$', ''
-                    $Parameters = Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments() -Nested
+                    $Parameters = Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments()
                     ($GenericFormat -f $BaseName, $Parameters)
                     break
                 }
@@ -104,6 +103,7 @@ function Get-FriendlyTypeName
                 }
             }
 
+            $Format = ($PowerShellFormat -and -not $Nested) ? '[{0}]' : '{0}'
             $Format -f $Result
         }
     }
