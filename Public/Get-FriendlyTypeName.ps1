@@ -16,7 +16,7 @@ function Get-FriendlyTypeName
         [Parameter(ParameterSetName = 'Custom')]
         [switch]$CustomFormat,
 
-        [string]$Format,
+        [switch]$Nested,
 
         [Parameter(Mandatory, ParameterSetName = 'Custom')]
         [ValidateNotNullOrEmpty()]
@@ -40,14 +40,12 @@ function Get-FriendlyTypeName
                 $NullableFormat = 'Nullable<{0}>'
                 $GenericFormat = '{0}<{1}>'
                 $ArrayFormat = '{0}[]'
-                $Format = '{0}'
             }
             'PowerShell'
             {
                 $NullableFormat = 'Nullable{0}'
                 $GenericFormat = '{0}{1}'
                 $ArrayFormat = '{0}[]'
-                $Format = '[{0}]'
             }
         }
 
@@ -70,6 +68,7 @@ function Get-FriendlyTypeName
     {
         $Type.ForEach{
             $CurrentType = $_
+            $Format = $PowerShellFormat -and $Nested ? '[{0}]' : '{0}'
 
             $Result = switch ($true)
             {
@@ -81,20 +80,20 @@ function Get-FriendlyTypeName
 
                 ($CurrentType.IsArray)
                 {
-                    $ArrayFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetElementType() -Format '')
+                    $ArrayFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetElementType() -Nested)
                     break
                 }
 
                 (Test-NullableType -Type $CurrentType)
                 {
-                    $NullableFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments())
+                    $NullableFormat -f (Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments() -Nested)
                     break
                 }
 
                 ($CurrentType.IsGenericType)
                 {
                     $BaseName = $CurrentType.Name -replace '`.*$', ''
-                    $Parameters = Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments()
+                    $Parameters = Get-FriendlyTypeName @PSBoundParameters -Type $CurrentType.GetGenericArguments() -Nested
                     ($GenericFormat -f $BaseName, $Parameters)
                     break
                 }
