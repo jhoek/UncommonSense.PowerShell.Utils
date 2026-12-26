@@ -13,23 +13,7 @@ function Get-FriendlyTypeName
         [Parameter(ParameterSetName = 'PowerShell')]
         [switch]$PowerShellFormat,
 
-        [Parameter(ParameterSetName = 'Custom')]
-        [switch]$CustomFormat,
-
-        [switch]$Nested,
-
-        [Parameter( ParameterSetName = 'Custom')]
-        [ValidateNotNullOrEmpty()]
-        [string]$Format = '{0}',
-
-        [Parameter(Mandatory, ParameterSetName = 'Custom')]
-        [string]$NullableFormat,
-
-        [Parameter(Mandatory, ParameterSetName = 'Custom')]
-        [string]$GenericFormat,
-
-        [Parameter(Mandatory, ParameterSetName = 'Custom')]
-        [string]$ArrayFormat
+        [switch]$Nested
     )
 
     begin
@@ -104,8 +88,8 @@ function Get-FriendlyTypeName
                 }
             }
 
-            $EffectiveFormat = ($PowerShellFormat -and -not $Nested) ? '[{0}]' : $Format
-            $EffectiveFormat -f $Result
+            $Format = ($PowerShellFormat -and -not $Nested) ? '[{0}]' : '{0}'
+            $Format -f $Result
         }
     }
 }
