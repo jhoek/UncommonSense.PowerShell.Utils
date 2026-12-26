@@ -20,7 +20,7 @@ function Get-FriendlyTypeName
 
         [Parameter( ParameterSetName = 'Custom')]
         [ValidateNotNullOrEmpty()]
-        [string]$Format,
+        [string]$Format = '{0}',
 
         [Parameter(Mandatory, ParameterSetName = 'Custom')]
         [string]$NullableFormat,
@@ -104,8 +104,8 @@ function Get-FriendlyTypeName
                 }
             }
 
-            $EffectiveFormat = ($PowerShellFormat -and -not $Nested) ? '[{0}]' : '{0}'
-            $Format -f $Result
+            $EffectiveFormat = ($PowerShellFormat -and -not $Nested) ? '[{0}]' : $Format
+            $EffectiveFormat -f $Result
         }
     }
 }

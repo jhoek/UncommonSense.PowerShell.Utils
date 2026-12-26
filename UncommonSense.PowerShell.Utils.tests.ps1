@@ -25,8 +25,8 @@ Describe UncommonSense.PowerShell.Utils {
         } -ForEach @(
             @{Type = ([System.Int32]); Expected = 'ZintZ' }
             @{Type = ([System.String]); Expected = 'ZstringZ' }
-            @{Type = ([System.Nullable[System.Int32]]); Expected = 'AintA' }
-            @{Type = ([System.Collections.Generic.IEnumerable[System.Int32]]); Expected = 'BIEnumerableintB' }
+            @{Type = ([System.Nullable[System.Int32]]); Expected = 'ZAZintZAZ' }
+            @{Type = ([System.Collections.Generic.IEnumerable[System.Int32]]); Expected = 'ZBIEnumerableBZ' }
             @{Type = ([System.String[]]); Expected = '[string[]]' }
         )
     }
